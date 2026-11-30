@@ -20,10 +20,13 @@ app.Add("password", PasswordCommand.Run);
 app.Add("random", RandomCommand.Run);
 app.Add("random integer", RandomIntegerCommand.Run);
 app.Add("random choice", RandomChoiceCommand.Run);
+app.Add("url", UrlCommand.Run);
+app.Add("url encode", UrlEncodeCommand.Run);
+app.Add("url decode", UrlDecodeCommand.Run);
 
 string[] arguments = CopyArguments.Normalize(args);
 
-if (!RandomCommand.TryShowHelp(arguments))
+if (!RandomCommand.TryShowHelp(arguments) && !UrlCommand.TryShowHelp(arguments))
 {
     await app.RunAsync(arguments);
 }

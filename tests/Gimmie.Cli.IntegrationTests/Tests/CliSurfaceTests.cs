@@ -73,6 +73,8 @@ public sealed class CliSurfaceTests
         Contains("password", result.StdOut);
         Contains("random integer", result.StdOut);
         Contains("random choice", result.StdOut);
+        Contains("url encode", result.StdOut);
+        Contains("url decode", result.StdOut);
     }
 
     [Fact]

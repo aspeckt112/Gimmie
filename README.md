@@ -1,5 +1,31 @@
 # Gimmie
 
+## Encode or decode a URL component
+
+```sh
+gimmie url encode 'a/b + café'
+gimmie url decode 'a%2Fb%20%2B%20caf%C3%A9'
+printf 'line one\nline two' | gimmie url encode
+gimmie url encode -- --copy
+gimmie url decode --copy 'a%2Fb'
+```
+
+These commands transform individual URL components, not whole URLs or HTML
+form data. Encoding uses UTF-8 percent escapes with uppercase hex, leaving only
+ASCII letters, digits, `-`, `.`, `_`, and `~` unescaped. Decoding processes
+escapes once, accepts either hex case, and leaves literal `+` and unescaped
+Unicode unchanged. Malformed escapes and invalid escaped UTF-8 produce an
+error and a nonzero exit code.
+
+Pass text as arguments or redirected stdin. Multiple arguments are joined with
+spaces and take precedence over stdin, including empty arguments. Input
+whitespace is preserved. Use `--` before text that could be parsed as options.
+Missing input is an error; an empty argument or empty redirected stdin succeeds
+without output or clipboard access. Nonempty results receive a display newline.
+Global `--copy` explicitly copies the result without that newline. Run
+`gimmie url --help`, `gimmie url encode --help`, or `gimmie url decode --help`
+for command help.
+
 ## Generate a random integer or choice
 
 ```sh
